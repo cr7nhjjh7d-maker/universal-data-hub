@@ -1,0 +1,19 @@
+{
+ "name": "데이터 허브 — 흩어진 JSON·CSV·표·메모를 한곳에",
+ "short_name": "데이터 허브",
+ "description": "여러 앱에 흩어진 JSON·CSV·마크다운 표·줄 메모를 기기 안에서만 모아 형식 자동 감지, 중복 병합, JSON↔CSV↔MD 변환, 통합 검색, 백업까지. 4개국어, 로그인·서버 없음.",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0C1118",
+ "theme_color": "#0C1118",
+ "categories": ["productivity", "utilities"],
+ "icons": [
+  { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
