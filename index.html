@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="데이터 허브">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="canonical" href="https://cr7nhjjh7d-maker.github.io/universal-data-hub/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Data Hub">
 <meta property="og:title" content="데이터 허브 — 흩어진 JSON·CSV·표·메모를 한곳에">
@@ -4798,8 +4799,6 @@ window.PU_CFG={"app": "udh", "asOf": "2026-12-17", "hide": [], "note": {"ko": "�
 
 </script>
 
-
-
 <!--VOICE-START-->
 <style id="vbStyle">
 /* ============================================================
@@ -5424,6 +5423,139 @@ window.PU_CFG={"app": "udh", "asOf": "2026-12-17", "hide": [], "note": {"ko": "�
         en: ['result', 'copy result', 'docs', 'guide', 'reset all'],
         ja: ['結果', '結果をコピー', '書類', '案内', '全リセット'],
         zh: ['结果', '复制结果', '材料', '指南', '全部重置']
+      }
+    },
+    'parttime-pay-checker': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['시급', '임금', 'wage', 'hourly', '時給', '时薪'], sel: '#f_wage' },
+        { w: ['하루', '1일', '일일', 'daily', 'perday', 'per day', '一日', '每天', '每日'], sel: '#f_daily' },
+        { w: ['주근무일', '근무일수', '주일수', 'days', 'daysaweek', '週日数', '每周天数'], sel: '#f_days' },
+        { w: ['연장근로', '연장', '초과근로', 'overtime', '残業', '加班'], sel: '#f_ot' },
+        { w: ['야간', 'night', '夜間', '夜间'], sel: '#f_night' },
+        { w: ['휴일근로', '휴일', 'holidaywork', '休日勤務', '休日工作', '节假日'], sel: '#f_holw' },
+        { w: ['식대', 'meal', '食事代', '餐费'], sel: '#f_meal' },
+        { w: ['기타수당', '수당', 'allowance', '手当', '津贴'], sel: '#f_other' },
+        { w: ['소득세', '세금', 'incometax', '所得税', '税金'], sel: '#f_tax' }
+      ],
+      syn: [
+        { w: ['계산', '급여계산', 'calc', 'calculate', '計算', '计算'], sel: '.tab[data-tab="calc"]' },
+        { w: ['비교', 'compare', '比較', '比较'], sel: '.tab[data-tab="compare"]' },
+        { w: ['확인', '체크', '체크리스트', 'check', 'checklist', '確認', 'チェック', '清单', '确认'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', 'guide', 'reference', '基準', '案内', '标准', '指南'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['결과 확인하기', '비교', '체크리스트', '기준', '시급 10320', '전체 초기화'],
+        en: ['see result', 'compare', 'checklist', 'guide', 'wage 10320', 'reset all'],
+        ja: ['結果を見る', '比較', 'チェックリスト', '基準', '時給 10320', '全リセット'],
+        zh: ['查看结果', '比较', '清单', '标准', '时薪 10320', '全部重置']
+      }
+    },
+    'moveout-deposit-guard': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['거주기간', '거주개월', '개월', 'months', 'month', '居住期間', '居住月数', '月数'], sel: '#f_months' },
+        { w: ['보증금', 'deposit', '敷金', '保証金', '押金'], sel: '#f_deposit' },
+        { w: ['미반환', '보류금액', '공제금액', 'blocked', 'withheld', '未返還', '未返还', '控除額'], sel: '#f_blocked' },
+        { w: ['지연일수', '지연일', '연체일', 'overduedays', 'overdue', '延滞日数', '逾期天数'], sel: '#f_overdueDays' },
+        { w: ['장기수선충당금', '장기수선', '충당금', 'reserve', '積立金', '长期修缮基金', '修繕積立金'], sel: '#f_reserveMonthly' },
+        { w: ['관리비', 'mgmt', 'maintenance', '管理費', '物业费'], sel: '#f_mgmt' }
+      ],
+      syn: [
+        { w: ['추가정산', '공과금', '장기수선', '지연이자', 'extra', 'utilities', '公共料金', '公用事业费', '附加结算'], sel: '.tab[data-tab="extra"]' },
+        { w: ['정산화면', '원상복구', '계산', 'calc', 'settlement', '精算', '原状回復', '结算', '原状恢复'], sel: '.tab[data-tab="calc"]' },
+        { w: ['대응', '내용증명', '메시지', '증거', '체크리스트', 'act', 'respond', 'certmail', 'message', '対応', '内容証明', '应对', '催告函'], sel: '.tab[data-tab="act"]' },
+        { w: ['기준', '안내', '공식', 'guide', 'reference', '基準', '指南'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['정산 결과 보기', '추가 정산', '내용증명', '기준', '보증금 10000000', '전체 초기화'],
+        en: ['see result', 'extras', 'certified letter', 'basics', 'deposit 10000000', 'reset all'],
+        ja: ['精算結果を見る', '追加精算', '内容証明', '基準', '保証金 10000000', '全リセット'],
+        zh: ['查看结算结果', '附加结算', '催告函', '基准', '押金 10000000', '全部重置']
+      }
+    },
+    'onnuri-localpay-calc': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['전통시장', 'traditionalmarket', '市場', '伝統市場', '传统市场'], sel: '#f_spend_trad' },
+        { w: ['골목', '동네가게', 'alley', '路地', '小巷', '社区店'], sel: '#f_spend_alley' },
+        { w: ['외식', '음식점', 'dining', '外食', '餐饮'], sel: '#f_spend_food' },
+        { w: ['대형마트', '마트', '온라인', 'mart', 'hypermarket', '大型超市', '超市'], sel: '#f_spend_mart' },
+        { w: ['대중교통', '교통비', 'transit', '公共交通', '交通费'], sel: '#f_spend_transit' },
+        { w: ['온누리한도', '온누리 한도', '온누리 구매한도', 'onnurilimit', 'onnuri limit', 'オンヌリ上限', 'Onnuri限额'], sel: '#f_onnuri_limit' },
+        { w: ['지역화폐한도', '지역화폐 한도', '지역한도', 'locallimit', 'local limit', '地方券限额', '地方商品券限额', '地域券上限'], sel: '#f_local_limit' },
+        { w: ['지역화폐할인율', '지역화폐 할인율', '할인율', 'localrate', 'discount rate', '割引率', '地域券割引', '地方券优惠', '优惠率'], sel: '#f_local_rate' },
+        { w: ['체크피킹', '체크카드', 'checkpick', 'debit rate', 'チェック還元', '借记卡回馈'], sel: '#f_check_pick' },
+        { w: ['신용피킹', '신용카드', 'creditpick', 'credit rate', 'クレジット還元', '信用卡回馈'], sel: '#f_credit_pick' },
+        { w: ['총급여', '급여', 'salary', 'gross', '総給与', '总工资'], sel: '#f_salary' },
+        { w: ['그밖의', '기타카드', 'otherannual', 'other card', 'その他カード', '其他卡片'], sel: '#f_other_annual' }
+      ],
+      syn: [
+        { w: ['계산', 'calc', 'calculate', '計算', '计算'], sel: '.tab[data-tab="calc"]' },
+        { w: ['배분', '분배', '월배분', 'split', 'allocation', '配分', '分配'], sel: '.tab[data-tab="split"]' },
+        { w: ['체크리스트', '체크', 'checklist', 'check', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', 'guide', 'reference', '基準', '指南'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['배분', '체크리스트', '기준', '전통시장 300000', '총급여 40000000', '전체 초기화'],
+        en: ['split', 'checklist', 'reference', 'traditional market 300000', 'salary 40000000', 'reset all'],
+        ja: ['配分', 'チェックリスト', '基準', '伝統市場 300000', '総給与 40000000', '全リセット'],
+        zh: ['分配', '清单', '基准', '传统市场 300000', '总工资 40000000', '全部重置']
+      }
+    },
+    'utility-bill-checker': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['가스단가', '가스요금단가', 'gasrate', 'ガス単価', '燃气单价'], sel: '#f_gas_rate' },
+        { w: ['수도단가', '수도요금단가', 'waterrate', '水道単価', '水价'], sel: '#f_water_rate' },
+        { w: ['전월사용량', '전월', '지난달', 'previousmonth', 'prevmonth', '前月', '上月'], sel: '#f_elec_prev' },
+        { w: ['전년동월', '전년', '작년', 'lastyear', 'yoy', '前年同月', '前年', '去年同月'], sel: '#f_elec_yoy' },
+        { w: ['전기사용량', '전기사용', '전기요금', '전기', 'electricity', 'electric', 'kwh', '電気', '电费', '用电'], sel: '#f_elec_kwh' },
+        { w: ['가스사용량', '도시가스', '가스', 'gas', 'ガス', '燃气'], sel: '#f_gas_m3' },
+        { w: ['수도사용량', '수도', '물', 'water', '水道', '自来水', '水费'], sel: '#f_water_m3' },
+        { w: ['난방사용량', '지역난방', '난방', 'heating', 'heat', '暖房', '采暖'], sel: '#f_heat_mcal' },
+        { w: ['관리비', 'mgmt', 'maintenance', 'managementfee', '管理費', '物业费'], sel: '#f_mgmt_bill' },
+        { w: ['절감률', '목표절감률', 'cut', 'savepct', '削減率', '节约率'], sel: '#f_cut_pct' },
+        { w: ['면적', '평수', 'area', 'size', '面積', '面积', '坪数'], sel: '#f_area' }
+      ],
+      syn: [
+        { w: ['진단', '점검', '이상징후', 'diag', 'diagnose', 'checkup', '診断', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['절약', '시뮬', '시뮬레이터', '캐시백', '절약계산', 'save', 'saving', 'simulator', 'cashback', '節約', 'シミュレーター', '节省', '节能', '返现'], sel: '.tab[data-tab="save"]' },
+        { w: ['체크리스트', '체크', '문의문구', 'checklist', 'check', 'draft', 'チェックリスト', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', '공식링크', 'guide', 'reference', 'links', '基準', '指南', '标准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['절약', '체크리스트', '기준', '전기 320', '관리비 120000', '전체 초기화'],
+        en: ['saving', 'checklist', 'reference', 'electricity 320', 'maintenance fee 120000', 'reset all'],
+        ja: ['節約', 'チェックリスト', '基準', '電気 320', '管理費 120000', '全リセット'],
+        zh: ['节省', '清单', '基准', '用电 320', '物业费 120000', '全部重置']
+      }
+    },
+    'insurance-hike-guard': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['전환보험료', '오세대보험료', '5세대보험료', '5세대', 'switchpremium', '5thpremium', '転換保険料', '转换保费'], sel: '#f_switch_prem' },
+        { w: ['자동차보험료', '자동차보험', '차보험료', '연보험료', 'carpremium', 'carinsurance', '自動車保険料', '车险保费'], sel: '#f_a_prem' },
+        { w: ['월보험료', '실손보험료', '보험료', 'premium', 'monthlypremium', '保険料', '保费'], sel: '#f_prem' },
+        { w: ['비급여', '비급여청구', '비급여보험금', 'noncovered', 'noncoveredclaim', '非給付', '自费', '非医保'], sel: '#f_noncov' },
+        { w: ['주행거리', '연간주행거리', '마일리지', 'mileage', '走行距離', '行驶距离'], sel: '#f_a_km' }
+      ],
+      syn: [
+        { w: ['실손', '실손진단', '진단', 'diag', 'health', '診断', '医疗险', '实损'], sel: '.tab[data-tab="diag"]' },
+        { w: ['자동차', '자동차보험', '차보험', 'auto', 'car', '自動車', '车险'], sel: '.tab[data-tab="auto"]' },
+        { w: ['체크', '체크리스트', '대응', 'check', 'checklist', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', '공식', 'guide', 'reference', '基準', '指南', '标准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['자동차', '체크리스트', '기준', '월보험료 40000', '비급여 120만', '전체 초기화'],
+        en: ['car insurance', 'checklist', 'reference', 'premium 40000', 'non-covered 1.2 million', 'reset all'],
+        ja: ['自動車', 'チェックリスト', '基準', '保険料 40000', '非給付 120万', '全リセット'],
+        zh: ['车险', '清单', '标准', '保费 40000', '自费 120万', '全部重置']
       }
     },
     'used-trade-guard': {
